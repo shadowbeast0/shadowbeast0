@@ -38,7 +38,7 @@
   <text class="l" x="46" y="104">Commits (past year)</text>
   <rect x="236" y="94" width="150" height="10" rx="5" fill="#ffffff" opacity=".07"/>
   <rect class="grow" style="transform-origin:236px 0;animation-delay:0.42s" x="236" y="94" width="150.0" height="10" rx="5" fill="#FF2E88" filter="url(#glow)"/>
-  <text class="v" x="470" y="105" text-anchor="end">233</text>
+  <text class="v" x="470" y="105" text-anchor="end">234</text>
 </g><g class="fade" style="animation-delay:0.24s">
   <text x="24" y="130" font-size="15" fill="#22F0FF" filter="url(#glow)">⇄</text>
   <text class="l" x="46" y="130">Pull requests</text>
@@ -49,7 +49,7 @@
   <text x="24" y="156" font-size="15" fill="#8B5CF6" filter="url(#glow)">▣</text>
   <text class="l" x="46" y="156">Public repos</text>
   <rect x="236" y="146" width="150" height="10" rx="5" fill="#ffffff" opacity=".07"/>
-  <rect class="grow" style="transform-origin:236px 0;animation-delay:0.66s" x="236" y="146" width="22.5" height="10" rx="5" fill="#8B5CF6" filter="url(#glow)"/>
+  <rect class="grow" style="transform-origin:236px 0;animation-delay:0.66s" x="236" y="146" width="22.4" height="10" rx="5" fill="#8B5CF6" filter="url(#glow)"/>
   <text class="v" x="470" y="157" text-anchor="end">35</text>
 </g><g class="fade" style="animation-delay:0.48s">
   <text x="24" y="182" font-size="15" fill="#7ED957" filter="url(#glow)">◉</text>
