@@ -1,11 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="34" viewBox="0 0 1280 34" role="img" aria-label="">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="28" viewBox="0 0 1280 28" role="img" aria-label="">
 <defs>
-  <linearGradient id="l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF2E88" stop-opacity="0"/><stop offset=".2" stop-color="#FF2E88"/><stop offset=".5" stop-color="#8B5CF6"/><stop offset=".8" stop-color="#22F0FF"/><stop offset="1" stop-color="#22F0FF" stop-opacity="0"/></linearGradient>
-  <filter id="g" x="-10%" y="-200%" width="120%" height="500%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <linearGradient id="l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9fe3ff" stop-opacity="0"/><stop offset=".3" stop-color="#9fe3ff" stop-opacity=".55"/><stop offset=".7" stop-color="#ffb45e" stop-opacity=".55"/><stop offset="1" stop-color="#ffb45e" stop-opacity="0"/></linearGradient>
+  <linearGradient id="s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9fe3ff" stop-opacity="0"/><stop offset="1" stop-color="#f1f0ec"/></linearGradient>
+  <filter id="g" x="-20%" y="-300%" width="140%" height="700%"><feGaussianBlur stdDeviation="2"/></filter>
 </defs>
-<style>.spark{animation:run 3.5s linear infinite} @keyframes run{from{transform:translateX(0)}to{transform:translateX(1280px)}}</style>
-<rect x="0" y="16" width="1280" height="2" fill="url(#l)" filter="url(#g)"/>
-<circle class="spark" cx="0" cy="17" r="4" fill="#fff" filter="url(#g)"/>
-<rect x="614.0" y="2" width="52" height="30" rx="6" fill="#0E0820" stroke="#FF2E88" stroke-width="2" filter="url(#g)"/>
-<text x="640.0" y="25" text-anchor="middle" font-family="'Yu Gothic','Noto Sans JP','Hiragino Sans',sans-serif" font-weight="900" font-size="20" fill="#FF2E88">影</text>
+<style>.spark{animation:run 5s cubic-bezier(.45,0,.55,1) infinite} @keyframes run{from{transform:translateX(-120px)}to{transform:translateX(1280px)}}</style>
+<rect x="0" y="13.5" width="1280" height="1" fill="url(#l)"/>
+<g class="spark"><rect x="0" y="12.5" width="120" height="3" rx="1.5" fill="url(#s)" filter="url(#g)"/><rect x="0" y="13.5" width="120" height="1" fill="url(#s)"/></g>
+<rect x="634" y="8" width="12" height="12" transform="rotate(45 640 14)" fill="#050506" stroke="#9fe3ff" stroke-opacity=".8"/>
+<circle cx="640" cy="14" r="1.6" fill="#ffb45e"/>
 </svg>

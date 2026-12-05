@@ -1,7 +1,4 @@
-"""Draw neon GitHub stat cards for the profile README.
-
-Replaces the public github-readme-stats / activity-graph servers (which were shut down)
-with cards rendered from GitHub's own GraphQL API. Runs daily in GitHub Actions.
+"""Draw the GitHub stat cards for the profile README from GitHub's GraphQL API.
 
 Usage:  GH_TOKEN=... python scripts/cards.py shadowbeast0
 Writes: cards/stats.svg, cards/streak.svg, cards/langs.svg
@@ -17,8 +14,8 @@ LOGIN = sys.argv[1] if len(sys.argv) > 1 else "shadowbeast0"
 TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
 OUT = os.path.join(os.path.dirname(__file__), "..", "cards")
 
-# languages that are markup/config rather than code
-IGNORED = {"HTML", "CSS", "TeX", "Makefile", "CMake", "Shell", "Dockerfile", "QMake", "Lex", "Gnuplot", "Less", "SCSS", "Batchfile", "PowerShell"}
+IGNORED = {"HTML", "CSS", "TeX", "Makefile", "CMake", "Shell", "Dockerfile", "QMake", "Lex", "Gnuplot", "Less",
+           "SCSS", "Batchfile", "PowerShell"}
 
 QUERY = """
 query($login: String!) {
@@ -48,6 +45,14 @@ query($login: String!) {
 }
 """
 
+BG, BG2 = "#050506", "#0d0d11"
+INK, INK2, MUTED = "#f1f0ec", "#bdbcb7", "#84837e"
+ACCENT, WARM = "#9fe3ff", "#ffb45e"
+DISPLAY = "Archivo,'Helvetica Neue','Segoe UI',Arial,sans-serif"
+MONO = "'Geist Mono','JetBrains Mono','Cascadia Code',Consolas,ui-monospace,monospace"
+SERIF = "'Instrument Serif',Georgia,'Times New Roman',serif"
+RAMP = [ACCENT, WARM, "#6fb7d6", "#d98c3f", INK2, "#5d6b73"]
+
 
 def fetch():
     req = urllib.request.Request(
@@ -63,7 +68,6 @@ def fetch():
 
 
 def streaks(days):
-    """Current and longest daily streaks from the contribution calendar (today may still be empty)."""
     counts = [d["contributionCount"] for d in days]
     longest = run = 0
     for c in counts:
@@ -71,7 +75,7 @@ def streaks(days):
         longest = max(longest, run)
     cur, i = 0, len(counts) - 1
     if i >= 0 and counts[i] == 0:
-        i -= 1  # don't break the streak just because today isn't over
+        i -= 1
     while i >= 0 and counts[i]:
         cur += 1
         i -= 1
@@ -82,41 +86,47 @@ def fmt(n):
     return f"{n / 1000:.1f}k" if n >= 1000 else str(n)
 
 
-# ---------- shared look: dark panel, neon frame, manga speed lines ----------
-FONT = "'Segoe UI Black','Arial Black','Segoe UI',Ubuntu,'Helvetica Neue',sans-serif"
-MONO = "'Cascadia Code','Fira Code',Consolas,'SF Mono',monospace"
-
-
-def frame(w, h, title, kanji, body, accent="#FF2E88"):
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(title)}">
+def frame(w, h, index, title, accent_word, body):
+    perim = 2 * (w - 4) + 2 * (h - 4)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(title)} {escape(accent_word)}">
 <defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#140A26"/><stop offset="1" stop-color="#07040F"/></linearGradient>
-  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{accent}"/><stop offset=".5" stop-color="#8B5CF6"/><stop offset="1" stop-color="#22F0FF"/></linearGradient>
-  <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#ffffff" opacity=".05"/></pattern>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{BG2}"/><stop offset="1" stop-color="{BG}"/></linearGradient>
+  <radialGradient id="glowA" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{ACCENT}" stop-opacity=".22"/><stop offset="1" stop-color="{ACCENT}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{WARM}" stop-opacity=".14"/><stop offset="1" stop-color="{WARM}" stop-opacity="0"/></radialGradient>
+  <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{ACCENT}"/><stop offset="1" stop-color="{WARM}"/></linearGradient>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <clipPath id="card"><rect x="2" y="2" width="{w - 4}" height="{h - 4}" rx="18"/></clipPath>
 </defs>
 <style>
-  .t{{font:900 italic 19px {FONT};letter-spacing:1.5px;fill:#fff}}
-  .k{{font:900 64px 'Yu Gothic','Noto Sans JP','Hiragino Sans',sans-serif;fill:none;stroke:#8B5CF6;stroke-opacity:.28;stroke-width:1.4}}
-  .l{{font:600 12.5px {MONO};fill:#B8AEDC}}
-  .v{{font:900 italic 18px {FONT};fill:#fff}}
-  .s{{font:600 11px {MONO};fill:#7E74A6}}
-  .grow{{animation:grow 1.4s cubic-bezier(.2,.9,.2,1) both}}
-  .fade{{animation:fade .8s ease-out both}}
-  .pulse{{animation:pulse 2.4s ease-in-out infinite}}
-  .scan{{animation:scan 4s linear infinite}}
+  .eyebrow{{font:500 10.5px {MONO};letter-spacing:2px;fill:{MUTED}}}
+  .title{{font:800 21px {DISPLAY};letter-spacing:-.3px;fill:{INK}}}
+  .italic{{font:italic 400 23px {SERIF};fill:{ACCENT}}}
+  .label{{font:500 12px {MONO};fill:{INK2}}}
+  .num{{font:800 19px {DISPLAY};fill:{INK}}}
+  .big{{font:800 30px {DISPLAY};letter-spacing:-.5px;fill:{INK}}}
+  .small{{font:500 10.5px {MONO};fill:{MUTED}}}
+  .drift{{animation:drift 9s ease-in-out infinite alternate}}
+  .drift2{{animation:drift2 11s ease-in-out infinite alternate}}
+  .run{{animation:run 6s linear infinite}}
+  .grow{{animation:grow 1.3s cubic-bezier(.22,1,.36,1) both}}
+  .rise{{animation:rise .9s cubic-bezier(.22,1,.36,1) both}}
+  .breathe{{animation:breathe 2.6s ease-in-out infinite}}
+  @keyframes drift{{to{{transform:translate(-60px,24px)}}}}
+  @keyframes drift2{{to{{transform:translate(70px,-18px)}}}}
+  @keyframes run{{from{{stroke-dashoffset:{perim}}}to{{stroke-dashoffset:0}}}}
   @keyframes grow{{from{{transform:scaleX(0)}}}}
-  @keyframes fade{{from{{opacity:0;transform:translateY(6px)}}}}
-  @keyframes pulse{{50%{{opacity:.45}}}}
-  @keyframes scan{{from{{transform:translateX(-{w}px)}}to{{transform:translateX({w}px)}}}}
+  @keyframes rise{{from{{opacity:0;transform:translateY(8px)}}}}
+  @keyframes breathe{{50%{{opacity:.35}}}}
 </style>
-<rect x="2" y="2" width="{w - 4}" height="{h - 4}" rx="14" fill="url(#bg)"/>
-<rect x="2" y="2" width="{w - 4}" height="{h - 4}" rx="14" fill="url(#dots)"/>
-<rect class="scan" x="0" y="2" width="70" height="{h - 4}" fill="#fff" opacity=".035"/>
-<text class="k" x="{w - 78}" y="70">{kanji}</text>
-<rect x="2" y="2" width="{w - 4}" height="{h - 4}" rx="14" fill="none" stroke="url(#edge)" stroke-width="2.5" filter="url(#glow)"/>
-<text class="t" x="24" y="38">{escape(title)}</text>
-<rect x="24" y="46" width="64" height="3" rx="1.5" fill="{accent}" filter="url(#glow)"/>
+<rect x="2" y="2" width="{w - 4}" height="{h - 4}" rx="18" fill="url(#bg)"/>
+<g clip-path="url(#card)">
+  <ellipse class="drift" cx="{w - 70}" cy="20" rx="190" ry="120" fill="url(#glowA)"/>
+  <ellipse class="drift2" cx="40" cy="{h}" rx="170" ry="100" fill="url(#glowW)"/>
+</g>
+<rect x="2" y="2" width="{w - 4}" height="{h - 4}" rx="18" fill="none" stroke="{INK}" stroke-opacity=".12"/>
+<rect class="run" x="2" y="2" width="{w - 4}" height="{h - 4}" rx="18" fill="none" stroke="url(#beam)" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="110 {perim - 110}" filter="url(#soft)"/>
+<text class="eyebrow" x="26" y="34">{escape(index)}</text>
+<text x="26" y="62"><tspan class="title">{escape(title)} </tspan><tspan class="italic">{escape(accent_word)}</tspan></text>
 {body}
 </svg>"""
 
@@ -125,25 +135,25 @@ def stats_card(u):
     repos = u["repositories"]["nodes"]
     cc = u["contributionsCollection"]
     rows = [
-        ("★", "Total stars", sum(r["stargazerCount"] for r in repos), "#FFD60A"),
-        ("⟳", "Commits (past year)", cc["totalCommitContributions"] + cc["restrictedContributionsCount"], "#FF2E88"),
-        ("⇄", "Pull requests", u["pullRequests"]["totalCount"], "#22F0FF"),
-        ("▣", "Public repos", u["repositories"]["totalCount"], "#8B5CF6"),
-        ("◉", "Followers", u["followers"]["totalCount"], "#7ED957"),
+        ("Commits, past year", cc["totalCommitContributions"] + cc["restrictedContributionsCount"]),
+        ("Public repos", u["repositories"]["totalCount"]),
+        ("Pull requests", u["pullRequests"]["totalCount"]),
+        ("Stars earned", sum(r["stargazerCount"] for r in repos)),
+        ("Followers", u["followers"]["totalCount"]),
     ]
-    top = max(v for _, _, v, _ in rows) or 1
+    top = max(v for _, v in rows) or 1
     body = ""
-    for i, (icon, label, val, col) in enumerate(rows):
-        y = 78 + i * 26
-        width = max(6, 150 * val / top)
-        body += f"""<g class="fade" style="animation-delay:{i * 0.12:.2f}s">
-  <text x="24" y="{y}" font-size="15" fill="{col}" filter="url(#glow)">{icon}</text>
-  <text class="l" x="46" y="{y}">{escape(label)}</text>
-  <rect x="236" y="{y - 10}" width="150" height="10" rx="5" fill="#ffffff" opacity=".07"/>
-  <rect class="grow" style="transform-origin:236px 0;animation-delay:{0.3 + i * 0.12:.2f}s" x="236" y="{y - 10}" width="{width:.1f}" height="10" rx="5" fill="{col}" filter="url(#glow)"/>
-  <text class="v" x="470" y="{y + 1}" text-anchor="end">{fmt(val)}</text>
+    for i, (label, val) in enumerate(rows):
+        y = 94 + i * 24
+        width = max(4, 170 * (val / top) ** 0.6)
+        body += f"""<g class="rise" style="animation-delay:{i * 0.1:.2f}s">
+  <text class="label" x="26" y="{y}">{escape(label)}</text>
+  <rect x="210" y="{y - 5}" width="170" height="2" rx="1" fill="{INK}" opacity=".1"/>
+  <rect class="grow" style="transform-origin:210px 0;animation-delay:{0.25 + i * 0.1:.2f}s" x="210" y="{y - 5.5}" width="{width:.1f}" height="3" rx="1.5" fill="url(#beam)"/>
+  <circle cx="{210 + width:.1f}" cy="{y - 4}" r="2.6" fill="{WARM if i == 0 else ACCENT}" filter="url(#soft)"/>
+  <text class="num" x="469" y="{y + 2}" text-anchor="end">{fmt(val)}</text>
 </g>"""
-    return frame(495, 215, "POWER LEVELS", "力", body)
+    return frame(495, 215, "01 / GITHUB", "By the", "numbers", body)
 
 
 def streak_card(u):
@@ -152,52 +162,52 @@ def streak_card(u):
     cur, longest = streaks(days)
     first = dt.date.fromisoformat(days[0]["date"]).strftime("%b %Y") if days else ""
     cols = [
-        (f"{fmt(cal['totalContributions'])}", "Contributions", f"since {first}", "#22F0FF"),
-        (str(cur), "Current streak", "days in a row", "#FF2E88"),
-        (str(longest), "Longest streak", "days, past year", "#FFD60A"),
+        (fmt(cal["totalContributions"]), "Contributions", f"since {first}", ACCENT),
+        (str(cur), "Current streak", "days in a row", WARM),
+        (str(longest), "Longest streak", "days, past year", ACCENT),
     ]
     body = ""
-    for i, (v, l, s, col) in enumerate(cols):
-        cx = 92 + i * 156
-        ring = f'<circle cx="{cx}" cy="122" r="40" fill="none" stroke="{col}" stroke-opacity=".18" stroke-width="7"/>'
-        ring += f'<circle class="pulse" cx="{cx}" cy="122" r="40" fill="none" stroke="{col}" stroke-width="3.5" stroke-dasharray="190 62" transform="rotate(-90 {cx} 122)" filter="url(#glow)"/>'
-        flame = f'<text x="{cx}" y="76" text-anchor="middle" font-size="18" class="pulse">🔥</text>' if i == 1 else ""
-        body += f"""<g class="fade" style="animation-delay:{i * 0.15:.2f}s">{ring}{flame}
-  <text x="{cx}" y="131" text-anchor="middle" font-weight="900" font-style="italic" font-size="26" fill="#fff" font-family="{FONT}">{v}</text>
-  <text class="l" x="{cx}" y="186" text-anchor="middle" fill="{col}">{l}</text>
-  <text class="s" x="{cx}" y="203" text-anchor="middle">{s}</text>
+    r, circ = 34, 2 * 3.14159 * 34
+    for i, (v, label, sub, col) in enumerate(cols):
+        cx, cy = 92 + i * 156, 128
+        fill = 0.78 if i != 1 else min(1.0, 0.25 + cur / max(longest, 1) * 0.75)
+        dot = f'<circle class="breathe" cx="{cx + 46}" cy="{cy - 32}" r="3" fill="{WARM}" filter="url(#soft)"/>' if i == 1 and cur else ""
+        body += f"""<g class="rise" style="animation-delay:{i * 0.12:.2f}s">
+  <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{INK}" stroke-opacity=".1" stroke-width="2"/>
+  <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{col}" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="{circ * fill:.1f} {circ:.1f}" transform="rotate(-90 {cx} {cy})" filter="url(#soft)"/>
+  {dot}
+  <text class="big" x="{cx}" y="{cy + 10}" text-anchor="middle">{v}</text>
+  <text class="label" x="{cx}" y="{cy + 58}" text-anchor="middle">{label}</text>
+  <text class="small" x="{cx}" y="{cy + 74}" text-anchor="middle">{sub}</text>
 </g>"""
-    return frame(495, 215, "STREAK", "炎", body, accent="#22F0FF")
+    return frame(495, 215, "02 / RHYTHM", "Showing", "up", body)
 
 
 def langs_card(u):
-    sizes, colors = {}, {}
-    for r in u["repositories"]["nodes"]:
-        for e in r["languages"]["edges"]:
+    sizes = {}
+    for repo in u["repositories"]["nodes"]:
+        for e in repo["languages"]["edges"]:
             n = e["node"]["name"]
             if n in IGNORED:
                 continue
-            # square root keeps huge notebook/output files from drowning out everything else
             sizes[n] = sizes.get(n, 0) + e["size"] ** 0.5
-            colors[n] = e["node"]["color"] or "#8B5CF6"
     total = sum(sizes.values()) or 1
     top = sorted(sizes.items(), key=lambda kv: -kv[1])[:6]
-    body, x = "", 24
-    # one stacked neon bar across the top
-    for n, s in top:
-        w = 447 * s / total
-        body += f'<rect class="grow" style="transform-origin:24px 0" x="{x:.1f}" y="64" width="{max(w, 2):.1f}" height="12" fill="{colors[n]}"/>'
+    bar, x = "", 26
+    for i, (n, s) in enumerate(top):
+        w = 443 * s / total
+        bar += f'<rect class="grow" style="transform-origin:26px 0;animation-delay:{i * 0.08:.2f}s" x="{x:.1f}" y="84" width="{max(w - 2, 2):.1f}" height="6" rx="3" fill="{RAMP[i]}"/>'
         x += w
-    body = f'<g filter="url(#glow)"><clipPath id="bar"><rect x="24" y="64" width="447" height="12" rx="6"/></clipPath><g clip-path="url(#bar)">{body}</g></g>'
+    body = bar
     for i, (n, s) in enumerate(top):
         col, row = i % 2, i // 2
-        bx, by = 24 + col * 230, 108 + row * 34
-        body += f"""<g class="fade" style="animation-delay:{0.4 + i * 0.1:.2f}s">
-  <circle cx="{bx + 7}" cy="{by - 4}" r="6" fill="{colors[n]}" filter="url(#glow)"/>
-  <text class="l" x="{bx + 22}" y="{by}" fill="#E9E4FF">{escape(n)}</text>
-  <text class="s" x="{bx + 210}" y="{by}" text-anchor="end">{100 * s / total:.1f}%</text>
+        bx, by = 26 + col * 226, 124 + row * 28
+        body += f"""<g class="rise" style="animation-delay:{0.3 + i * 0.08:.2f}s">
+  <rect x="{bx}" y="{by - 9}" width="10" height="10" rx="2" fill="{RAMP[i]}"/>
+  <text class="label" x="{bx + 20}" y="{by}" fill="{INK}">{escape(n)}</text>
+  <text class="small" x="{bx + 205}" y="{by}" text-anchor="end">{100 * s / total:.1f}%</text>
 </g>"""
-    return frame(495, 215, "LANGUAGE LOADOUT", "術", body, accent="#8B5CF6")
+    return frame(495, 215, "03 / LANGUAGES", "What I", "write", body)
 
 
 def main():

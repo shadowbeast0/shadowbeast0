@@ -1,21 +1,21 @@
 <div align="left">
   <h1>👋 Hi, I am Arjeesh Palai</h1>
   <a href="https://shadowbeast0.github.io">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=22&pause=900&color=FF2E88&center=false&vCenter=true&width=700&lines=%F0%9F%8C%90+Enter+my+portfolio+%E2%86%92;shadowbeast0.github.io+%E2%9C%A6+a+manga+you+can+play" alt="Enter my portfolio: shadowbeast0.github.io" />
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=22&pause=900&color=FFB45E&center=false&vCenter=true&width=700&lines=%F0%9F%8C%90+Enter+my+portfolio+%E2%86%92;shadowbeast0.github.io+%E2%9C%A6+a+manga+you+can+play" alt="Enter my portfolio: shadowbeast0.github.io" />
   </a>
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1500&color=00FFFF&center=false&vCenter=true&width=900&lines=Computer+Science+%26+Engineering+Undergrad;Specializing+in+Agentic+AI+%26+Deep+Learning;Building+Hyper-Modern+Scalable+Systems" alt="typing animation" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1500&color=9FE3FF&center=false&vCenter=true&width=900&lines=Computer+Science+%26+Engineering+Undergrad;Specializing+in+Agentic+AI+%26+Deep+Learning;Building+Hyper-Modern+Scalable+Systems" alt="typing animation" />
 </div>
 
 <p align="left">
-  <a href="https://github.com/shadowbeast0"><img src="https://komarev.com/ghpvc/?username=shadowbeast0&style=flat-square&label=Profile+Views&color=00ffff" /></a>
-  <img src="https://img.shields.io/badge/Pronouns-he%2Fhim-0A66C2?style=flat-square" />
-  <img src="https://img.shields.io/badge/Focus-Agentic_AI_%26_Scalable_Systems-6f42c1?style=flat-square" />
+  <a href="https://github.com/shadowbeast0"><img src="https://komarev.com/ghpvc/?username=shadowbeast0&style=flat-square&label=Profile+Views&color=1b2a33&labelColor=050506" /></a>
+  <img src="https://img.shields.io/badge/Pronouns-he%2Fhim-1b2a33?style=flat-square&labelColor=050506" />
+  <img src="https://img.shields.io/badge/Focus-Agentic_AI_%26_Scalable_Systems-1b2a33?style=flat-square&labelColor=050506" />
 </p>
 
 <img src="assets/divider.svg" width="100%" alt="" />
 
 ## 🌌 System Overview
-- 🎓 **Academics:** 3rd-year B.E. in Computer Science & Engineering at **Jadavpur University** (2023–2027) | **Class Representative (CR)** | **9.5 CGPA**
+- 🎓 **Academics:** Final-year B.E. in Computer Science & Engineering at **Jadavpur University** (2023–2027) | **Class Representative (CR)** | **9.5 CGPA**
 - 🧠 **Leadership:** **ML Core Team Member** @ Code Club JU (CCJU) & **Core Organiser** of **OpenAImer**, the flagship AI/ML event of **SRIJAN 2026**, Jadavpur University's tech fest
 - ⚡ **Focus:** GenAI, Agentic AI, Advanced RAG, Neural Architectures, Large Language Models, Agentic Workflows, and building hyper-modern, scalable applications.
 
@@ -49,45 +49,55 @@
 
 ## 💻 Featured Builds
 
-### **🎓 Lexicognition AI**
-![Stack](https://img.shields.io/badge/Stack-FastAPI_|_Next.js_|_RAG_|_Chroma-00A4EF?style=flat-square)
-> A production-style AI viva-voce platform that transforms a PDF research paper into an adaptive oral examination flow with evidence-grounded grading. Features LLM-driven question generation, strict critique-based grading, and real-time streaming ingestion (SSE).
+### **🎓 Lexicognition AI** · 🥇 1st prize, Kshitij 2026
+![Stack](https://img.shields.io/badge/Stack-FastAPI_|_Next.js_|_RAG_|_Chroma-0d0d11?style=flat-square&labelColor=050506&color=1b2a33)
+> Upload a research paper and it holds a live oral exam on it. It writes the questions from the paper, grades every answer against retrieved evidence with a strict critique-based rubric, and asks follow-ups where your understanding is thin. Streams ingestion progress over SSE, and the hosted demo runs the whole pipeline in the browser. Won the GenAI event at IIT Kharagpur's tech fest, judged by Microsoft.
+>
+> [Live demo](https://shadowbeast0.github.io/LexicognitionAI/) · [Source](https://github.com/shadowbeast0/LexicognitionAI)
 
 ### **✈️ BookMyFlight**
-![Stack](https://img.shields.io/badge/Stack-Next.js_16_|_Spring_Boot_|_Three.js_|_Tailwind_4-000000?style=flat-square)
-> A hyper-modern, cyber-aesthetic flight booking platform. Features a live deals engine, an interactive 3D hero globe, an integrated digital wallet, and a robust OTP+JWT protected Spring Boot backend.
+![Stack](https://img.shields.io/badge/Stack-Next.js_16_|_Spring_Boot_|_Three.js_|_Tailwind_4-0d0d11?style=flat-square&labelColor=050506&color=1b2a33)
+> Flight booking with a 3D globe you pick cities on, direct and one-stop routing, seat locks that hold when two people grab the same seat, a live deals engine, a wallet with instant refunds and OTP + JWT login. Spring Boot underneath, Next.js on top, with an admin panel for deals.
+>
+> [Live demo](https://shadowbeast0.github.io/BookMyFlight/) · [Source](https://github.com/shadowbeast0/BookMyFlight)
 
 ### **🍔 BunChat**
-![Stack](https://img.shields.io/badge/Stack-Node.js_|_Python_|_SQLite_|_AI_Moderation-43853D?style=flat-square)
-> A real-time WebSocket chat platform blending classic messaging with a hybrid AI moderation engine. Supports DMs, group chats, a built-in social feed, and an AI therapist de-escalation system and many more features.
+![Stack](https://img.shields.io/badge/Stack-Node.js_|_WebSockets_|_Python_|_Transformers-0d0d11?style=flat-square&labelColor=050506&color=1b2a33)
+> Groups, DMs, public rooms and a social feed, with moderation that thinks. A toxicity model ensemble screens room messages, an LLM judges the borderline ones and talks heated users down in DMs, and a troll bot joins in when a room turns it on. Read receipts, media, replies, mentions and full group/room admin tools.
+>
+> [Live demo](https://shadowbeast0.github.io/BunChat---AI-powered-ChatApp/) · [Source](https://github.com/shadowbeast0/BunChat---AI-powered-ChatApp)
 
-### **🏎️ Braking Bad — 2D Hill Climb Racing**
-![Stack](https://img.shields.io/badge/Stack-C++_|_Qt_|_Computer_Graphics-41CD52?style=flat-square)
-> A physics-based 2D racing game built with Qt; features custom raster graphics, collision detection, and dynamic vehicle mechanics.
+### **🖋️ Signature Verification**
+![Stack](https://img.shields.io/badge/Stack-Siamese_CNN_|_Keras_|_JavaScript_|_IndexedDB-0d0d11?style=flat-square&labelColor=050506&color=1b2a33)
+> A Siamese CNN that learns how a person signs. Enrol a few samples, then draw or upload a signature and it decides whether it matches, scored against the signer's own consistency and the closest other writer. 94% pair accuracy on the test split, and it runs entirely in the browser, so nothing is uploaded.
+>
+> [Live demo](https://shadowbeast0.github.io/Signature_Verification_App/) · [Source](https://github.com/shadowbeast0/Signature_Verification_App)
 
-### **🧠 Emo Care Bot — AI Mental-Health Chatbot**
-![Stack](https://img.shields.io/badge/Stack-Python_|_Flask_|_Keras_|_NLTK-blue?style=flat-square)
-> NLTK tokenization & lemmatization; Keras intent classifier; Flask for live support.
+### **📚 Bunime**
+![Stack](https://img.shields.io/badge/Stack-Next.js_16_|_FastAPI_|_MongoDB_|_Supabase-0d0d11?style=flat-square&labelColor=050506&color=1b2a33)
+> Six thousand anime with every season, film and special of a franchise folded into one entry. Rate what you've seen, tick off episodes and get picks built from your own ratings (TF-IDF over genres, themes and synopsis), with typo-tolerant search and cross-device sync.
+>
+> [Live demo](https://shadowbeast0.github.io/Bunime-Anime-Recommender-and-Tracker-App/) · [Source](https://github.com/shadowbeast0/Bunime-Anime-Recommender-and-Tracker-App)
 
-### **🎙️ AI Voice Assistant — Gemini LLM**
-![Stack](https://img.shields.io/badge/Stack-JavaScript_|_Gemini_API_|_Web_Speech-yellow?style=flat-square)
-> Real-time voice interface using a modern JS stack with an LLM-backed dialogue layer.
+### Other builds
 
-### **🖋️ Signature Verification — Siamese CNN**
-![Stack](https://img.shields.io/badge/Stack-Python_|_PyTorch_|_CNN-orange?style=flat-square)
-> Canny-edge features + Siamese network distinguishing genuine vs forged signatures.
-
-### **🤖 Bun Bot**
-![Stack](https://img.shields.io/badge/Stack-Python_|_Discord.py_|_API-7289da?style=flat-square)
-> An all-in-one Discord companion for moderation, setup, server management and needs, and engagement—loaded with minigames.
+| Project | What it is |
+|---|---|
+| [**SAGED-Net**](https://github.com/shadowbeast0/SAGED-NET) | Lightweight nuclei segmentation with learnable adaptive gating (IEEE IJCNN 2026) |
+| [**LGLD-Net**](https://github.com/shadowbeast0/LGLD-Net) | Global and local dual-stream network for blood-cell images (Springer, ICITA 2025) |
+| [**EmoCareBot**](https://github.com/shadowbeast0/EmoCareBot--Mental-Health-Support-Chatbot) | An NLP listener that understands meaning, not keywords, and runs on your device · [demo](https://shadowbeast0.github.io/EmoCareBot--Mental-Health-Support-Chatbot/) |
+| [**Braking Bad**](https://github.com/shadowbeast0/Braking-Bad) | Hill-climb racer in C++/Qt with its own raster engine and physics |
+| [**Bun Bot**](https://github.com/shadowbeast0/Bun-Bot) | All-in-one Discord bot: moderation, server setup, leveling, giveaways, music and minigames, with 160+ prefix and slash commands |
+| [**Voice Assistant**](https://github.com/shadowbeast0/Voice-Assistant) | Real-time voice interface with a Gemini-backed dialogue layer |
 
 <img src="assets/divider.svg" width="100%" alt="" />
 
 ## 🏆 Telemetry & Milestones
-- 🥇 **Champion (Team Lead)** — Lexicognition AI, the AI/ML event of KSHITIJ 2026, IIT Kharagpur's tech fest, judged and tested by Microsoft.
-- 🥇 **Champion (Team Lead)** — OpenAImer 2025, the flagship AI/ML hackathon of SRIJAN 2025, Jadavpur University's tech fest.
-- 🏅 **Special Mention** — National Cyber Security Awareness using AI Ideathon with *EdgeGuard-FLX*.
-- 📜 **Published Researcher** — Published in IEEE Xplore Digital Library, IJCNN(WCCI), 2026 (Proposed SAGED-Net) || Springer Nature, 19th ICITA (2025), Oslo (Proposed LGLD-Net).
+- 🥇 **Champion (Team Lead)** — Lexicognition AI, the AI/ML event of KSHITIJ 2026, IIT Kharagpur's tech fest, sponsored and judged by Microsoft.
+- 🥇 **Champion (Team Lead)** — OpenAImer 2025, the flagship AI/ML hackathon of SRIJAN 2025, Jadavpur University's tech fest. First on the Track 1 public leaderboard.
+- 🥈 **National Semifinalist** — Flipkart GRiD 8.0 (2026), Flipkart's flagship engineering competition.
+- 🏅 **Special Mention** — National Cyber Security Awareness using AI Ideathon with *EdgeGuard-FLX*, federated and explainable anomaly detection for campus Wi-Fi.
+- 📜 **Published Researcher** — IEEE Xplore, IJCNN (WCCI) 2026 (SAGED-Net) · Springer Nature, 19th ICITA 2025, Oslo (LGLD-Net).
 
 <img src="assets/divider.svg" width="100%" alt="" />
 
@@ -101,7 +111,7 @@
 </div>
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/shadowbeast0/shadowbeast0/output/snake.svg" width="100%" alt="A neon snake eating my contribution graph" />
+  <img src="https://raw.githubusercontent.com/shadowbeast0/shadowbeast0/output/snake.svg" width="100%" alt="A snake eating my contribution graph" />
 </div>
 
 <details>
@@ -114,10 +124,10 @@
 
 ## 📫 Establish Connection
 <p align="center">
-  <a href="https://shadowbeast0.github.io"><img src="https://img.shields.io/badge/Portfolio-shadowbeast0.github.io-FF2E88?style=for-the-badge&logo=githubpages&logoColor=white" alt="Portfolio" /></a>
-  <a href="mailto:arjeeshpalai1@gmail.com"><img src="https://img.shields.io/badge/Email-arjeeshpalai1%40gmail.com-informational?logo=gmail&logoColor=white&style=for-the-badge&color=c14438" alt="Email" /></a>
-  <a href="https://www.linkedin.com/in/arjeesh-palai-b729842a3/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0a66c2?logo=linkedin&logoColor=white&style=for-the-badge" alt="LinkedIn" /></a>
-  <a href="https://github.com/shadowbeast0"><img src="https://img.shields.io/badge/GitHub-@shadowbeast0-181717?logo=github&logoColor=white&style=for-the-badge" alt="GitHub" /></a>
+  <a href="https://shadowbeast0.github.io"><img src="https://img.shields.io/badge/Portfolio-shadowbeast0.github.io-9fe3ff?style=for-the-badge&labelColor=050506&logo=githubpages&logoColor=9fe3ff" alt="Portfolio" /></a>
+  <a href="mailto:arjeeshpalai1@gmail.com"><img src="https://img.shields.io/badge/Email-arjeeshpalai1%40gmail.com-ffb45e?logo=gmail&logoColor=ffb45e&style=for-the-badge&labelColor=050506" alt="Email" /></a>
+  <a href="https://www.linkedin.com/in/arjeeshpalai/"><img src="https://img.shields.io/badge/LinkedIn-Connect-f1f0ec?logo=linkedin&logoColor=f1f0ec&style=for-the-badge&labelColor=050506" alt="LinkedIn" /></a>
+  <a href="https://github.com/shadowbeast0"><img src="https://img.shields.io/badge/GitHub-@shadowbeast0-bdbcb7?logo=github&logoColor=f1f0ec&style=for-the-badge&labelColor=050506" alt="GitHub" /></a>
 </p>
 
 <p align="center"><i>Thanks for visiting! If you’re building something in AI/ML, Agentic AI, or modern web systems, let’s chat.</i></p>
