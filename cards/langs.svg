@@ -26,29 +26,29 @@
 <rect class="run" x="2" y="2" width="491" height="211" rx="18" fill="none" stroke="url(#beam)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="140 1264" filter="url(#soft)"/>
 <text class="eyebrow" x="26" y="34">03 / LANGUAGES</text>
 <text x="26" y="62"><tspan class="title">What I </tspan><tspan class="italic">write</tspan></text>
-<rect class="grow" style="transform-origin:26px 0;animation-delay:0.00s" x="26.0" y="84" width="122.5" height="6" rx="3" fill="#9fe3ff"/><rect class="grow" style="transform-origin:26px 0;animation-delay:0.08s" x="150.5" y="84" width="68.5" height="6" rx="3" fill="#ffb45e"/><rect class="grow" style="transform-origin:26px 0;animation-delay:0.16s" x="221.0" y="84" width="65.6" height="6" rx="3" fill="#6fb7d6"/><rect class="grow" style="transform-origin:26px 0;animation-delay:0.24s" x="288.6" y="84" width="63.1" height="6" rx="3" fill="#d98c3f"/><rect class="grow" style="transform-origin:26px 0;animation-delay:0.32s" x="353.7" y="84" width="49.8" height="6" rx="3" fill="#bdbcb7"/><rect class="grow" style="transform-origin:26px 0;animation-delay:0.40s" x="405.5" y="84" width="22.2" height="6" rx="3" fill="#5d6b73"/><g class="rise" style="animation-delay:0.30s">
+<rect class="grow" style="transform-origin:26px 0;animation-delay:0.00s" x="26.0" y="84" width="125.5" height="6" rx="3" fill="#9fe3ff"/><rect class="grow" style="transform-origin:26px 0;animation-delay:0.08s" x="153.5" y="84" width="70.2" height="6" rx="3" fill="#ffb45e"/><rect class="grow" style="transform-origin:26px 0;animation-delay:0.16s" x="225.6" y="84" width="64.7" height="6" rx="3" fill="#6fb7d6"/><rect class="grow" style="transform-origin:26px 0;animation-delay:0.24s" x="292.3" y="84" width="60.1" height="6" rx="3" fill="#d98c3f"/><rect class="grow" style="transform-origin:26px 0;animation-delay:0.32s" x="354.4" y="84" width="51.0" height="6" rx="3" fill="#bdbcb7"/><rect class="grow" style="transform-origin:26px 0;animation-delay:0.40s" x="407.4" y="84" width="19.8" height="6" rx="3" fill="#5d6b73"/><g class="rise" style="animation-delay:0.30s">
   <rect x="26" y="115" width="10" height="10" rx="2" fill="#9fe3ff"/>
   <text class="label" x="46" y="124" fill="#f1f0ec">Jupyter Notebook</text>
-  <text class="small" x="231" y="124" text-anchor="end">28.1%</text>
+  <text class="small" x="231" y="124" text-anchor="end">28.8%</text>
 </g><g class="rise" style="animation-delay:0.38s">
   <rect x="252" y="115" width="10" height="10" rx="2" fill="#ffb45e"/>
   <text class="label" x="272" y="124" fill="#f1f0ec">C++</text>
-  <text class="small" x="457" y="124" text-anchor="end">15.9%</text>
+  <text class="small" x="457" y="124" text-anchor="end">16.3%</text>
 </g><g class="rise" style="animation-delay:0.46s">
   <rect x="26" y="143" width="10" height="10" rx="2" fill="#6fb7d6"/>
-  <text class="label" x="46" y="152" fill="#f1f0ec">Python</text>
-  <text class="small" x="231" y="152" text-anchor="end">15.3%</text>
+  <text class="label" x="46" y="152" fill="#f1f0ec">JavaScript</text>
+  <text class="small" x="231" y="152" text-anchor="end">15.0%</text>
 </g><g class="rise" style="animation-delay:0.54s">
   <rect x="252" y="143" width="10" height="10" rx="2" fill="#d98c3f"/>
-  <text class="label" x="272" y="152" fill="#f1f0ec">JavaScript</text>
-  <text class="small" x="457" y="152" text-anchor="end">14.7%</text>
+  <text class="label" x="272" y="152" fill="#f1f0ec">Python</text>
+  <text class="small" x="457" y="152" text-anchor="end">14.0%</text>
 </g><g class="rise" style="animation-delay:0.62s">
   <rect x="26" y="171" width="10" height="10" rx="2" fill="#bdbcb7"/>
   <text class="label" x="46" y="180" fill="#f1f0ec">TypeScript</text>
-  <text class="small" x="231" y="180" text-anchor="end">11.7%</text>
+  <text class="small" x="231" y="180" text-anchor="end">12.0%</text>
 </g><g class="rise" style="animation-delay:0.70s">
   <rect x="252" y="171" width="10" height="10" rx="2" fill="#5d6b73"/>
-  <text class="label" x="272" y="180" fill="#f1f0ec">Java</text>
-  <text class="small" x="457" y="180" text-anchor="end">5.5%</text>
+  <text class="label" x="272" y="180" fill="#f1f0ec">C</text>
+  <text class="small" x="457" y="180" text-anchor="end">4.9%</text>
 </g>
 </svg>

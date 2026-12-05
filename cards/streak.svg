@@ -30,12 +30,12 @@
   <circle cx="92" cy="128" r="34" fill="none" stroke="#f1f0ec" stroke-opacity=".1" stroke-width="2"/>
   <circle cx="92" cy="128" r="34" fill="none" stroke="#9fe3ff" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="166.6 213.6" transform="rotate(-90 92 128)" filter="url(#soft)"/>
   
-  <text class="big" x="92" y="138" text-anchor="middle">637</text>
+  <text class="big" x="92" y="138" text-anchor="middle">638</text>
   <text class="label" x="92" y="186" text-anchor="middle">Contributions</text>
   <text class="small" x="92" y="202" text-anchor="middle">since Nov 2025</text>
 </g><g class="rise" style="animation-delay:0.12s">
   <circle cx="248" cy="128" r="34" fill="none" stroke="#f1f0ec" stroke-opacity=".1" stroke-width="2"/>
-  <circle cx="248" cy="128" r="34" fill="none" stroke="#ffb45e" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="85.5 213.6" transform="rotate(-90 248 128)" filter="url(#soft)"/>
+  <circle cx="248" cy="128" r="34" fill="none" stroke="#ffb45e" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="76.3 213.6" transform="rotate(-90 248 128)" filter="url(#soft)"/>
   <circle class="breathe" cx="294" cy="96" r="3" fill="#ffb45e" filter="url(#soft)"/>
   <text class="big" x="248" y="138" text-anchor="middle">1</text>
   <text class="label" x="248" y="186" text-anchor="middle">Current streak</text>
@@ -44,7 +44,7 @@
   <circle cx="404" cy="128" r="34" fill="none" stroke="#f1f0ec" stroke-opacity=".1" stroke-width="2"/>
   <circle cx="404" cy="128" r="34" fill="none" stroke="#9fe3ff" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="166.6 213.6" transform="rotate(-90 404 128)" filter="url(#soft)"/>
   
-  <text class="big" x="404" y="138" text-anchor="middle">5</text>
+  <text class="big" x="404" y="138" text-anchor="middle">7</text>
   <text class="label" x="404" y="186" text-anchor="middle">Longest streak</text>
   <text class="small" x="404" y="202" text-anchor="middle">days, past year</text>
 </g>
