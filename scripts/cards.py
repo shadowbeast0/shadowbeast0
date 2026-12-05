@@ -90,12 +90,9 @@ def frame(w, h, index, title, accent_word, body):
     perim = 2 * (w - 4) + 2 * (h - 4)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(title)} {escape(accent_word)}">
 <defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{BG2}"/><stop offset="1" stop-color="{BG}"/></linearGradient>
-  <radialGradient id="glowA" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{ACCENT}" stop-opacity=".22"/><stop offset="1" stop-color="{ACCENT}" stop-opacity="0"/></radialGradient>
-  <radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{WARM}" stop-opacity=".14"/><stop offset="1" stop-color="{WARM}" stop-opacity="0"/></radialGradient>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0a0c"/><stop offset="1" stop-color="{BG}"/></linearGradient>
   <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{ACCENT}"/><stop offset="1" stop-color="{WARM}"/></linearGradient>
   <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  <clipPath id="card"><rect x="2" y="2" width="{w - 4}" height="{h - 4}" rx="18"/></clipPath>
 </defs>
 <style>
   .eyebrow{{font:500 10.5px {MONO};letter-spacing:2px;fill:{MUTED}}}
@@ -105,26 +102,18 @@ def frame(w, h, index, title, accent_word, body):
   .num{{font:800 19px {DISPLAY};fill:{INK}}}
   .big{{font:800 30px {DISPLAY};letter-spacing:-.5px;fill:{INK}}}
   .small{{font:500 10.5px {MONO};fill:{MUTED}}}
-  .drift{{animation:drift 9s ease-in-out infinite alternate}}
-  .drift2{{animation:drift2 11s ease-in-out infinite alternate}}
   .run{{animation:run 6s linear infinite}}
   .grow{{animation:grow 1.3s cubic-bezier(.22,1,.36,1) both}}
   .rise{{animation:rise .9s cubic-bezier(.22,1,.36,1) both}}
   .breathe{{animation:breathe 2.6s ease-in-out infinite}}
-  @keyframes drift{{to{{transform:translate(-60px,24px)}}}}
-  @keyframes drift2{{to{{transform:translate(70px,-18px)}}}}
   @keyframes run{{from{{stroke-dashoffset:{perim}}}to{{stroke-dashoffset:0}}}}
   @keyframes grow{{from{{transform:scaleX(0)}}}}
   @keyframes rise{{from{{opacity:0;transform:translateY(8px)}}}}
   @keyframes breathe{{50%{{opacity:.35}}}}
 </style>
 <rect x="2" y="2" width="{w - 4}" height="{h - 4}" rx="18" fill="url(#bg)"/>
-<g clip-path="url(#card)">
-  <ellipse class="drift" cx="{w - 70}" cy="20" rx="190" ry="120" fill="url(#glowA)"/>
-  <ellipse class="drift2" cx="40" cy="{h}" rx="170" ry="100" fill="url(#glowW)"/>
-</g>
 <rect x="2" y="2" width="{w - 4}" height="{h - 4}" rx="18" fill="none" stroke="{INK}" stroke-opacity=".12"/>
-<rect class="run" x="2" y="2" width="{w - 4}" height="{h - 4}" rx="18" fill="none" stroke="url(#beam)" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="110 {perim - 110}" filter="url(#soft)"/>
+<rect class="run" x="2" y="2" width="{w - 4}" height="{h - 4}" rx="18" fill="none" stroke="url(#beam)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="140 {perim - 140}" filter="url(#soft)"/>
 <text class="eyebrow" x="26" y="34">{escape(index)}</text>
 <text x="26" y="62"><tspan class="title">{escape(title)} </tspan><tspan class="italic">{escape(accent_word)}</tspan></text>
 {body}

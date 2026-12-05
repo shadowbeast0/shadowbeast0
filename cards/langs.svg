@@ -1,11 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="495" height="215" viewBox="0 0 495 215" role="img" aria-label="What I write">
 <defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0d11"/><stop offset="1" stop-color="#050506"/></linearGradient>
-  <radialGradient id="glowA" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#9fe3ff" stop-opacity=".22"/><stop offset="1" stop-color="#9fe3ff" stop-opacity="0"/></radialGradient>
-  <radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb45e" stop-opacity=".14"/><stop offset="1" stop-color="#ffb45e" stop-opacity="0"/></radialGradient>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0a0c"/><stop offset="1" stop-color="#050506"/></linearGradient>
   <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9fe3ff"/><stop offset="1" stop-color="#ffb45e"/></linearGradient>
   <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  <clipPath id="card"><rect x="2" y="2" width="491" height="211" rx="18"/></clipPath>
 </defs>
 <style>
   .eyebrow{font:500 10.5px 'Geist Mono','JetBrains Mono','Cascadia Code',Consolas,ui-monospace,monospace;letter-spacing:2px;fill:#84837e}
@@ -15,51 +12,43 @@
   .num{font:800 19px Archivo,'Helvetica Neue','Segoe UI',Arial,sans-serif;fill:#f1f0ec}
   .big{font:800 30px Archivo,'Helvetica Neue','Segoe UI',Arial,sans-serif;letter-spacing:-.5px;fill:#f1f0ec}
   .small{font:500 10.5px 'Geist Mono','JetBrains Mono','Cascadia Code',Consolas,ui-monospace,monospace;fill:#84837e}
-  .drift{animation:drift 9s ease-in-out infinite alternate}
-  .drift2{animation:drift2 11s ease-in-out infinite alternate}
   .run{animation:run 6s linear infinite}
   .grow{animation:grow 1.3s cubic-bezier(.22,1,.36,1) both}
   .rise{animation:rise .9s cubic-bezier(.22,1,.36,1) both}
   .breathe{animation:breathe 2.6s ease-in-out infinite}
-  @keyframes drift{to{transform:translate(-60px,24px)}}
-  @keyframes drift2{to{transform:translate(70px,-18px)}}
   @keyframes run{from{stroke-dashoffset:1404}to{stroke-dashoffset:0}}
   @keyframes grow{from{transform:scaleX(0)}}
   @keyframes rise{from{opacity:0;transform:translateY(8px)}}
   @keyframes breathe{50%{opacity:.35}}
 </style>
 <rect x="2" y="2" width="491" height="211" rx="18" fill="url(#bg)"/>
-<g clip-path="url(#card)">
-  <ellipse class="drift" cx="425" cy="20" rx="190" ry="120" fill="url(#glowA)"/>
-  <ellipse class="drift2" cx="40" cy="215" rx="170" ry="100" fill="url(#glowW)"/>
-</g>
 <rect x="2" y="2" width="491" height="211" rx="18" fill="none" stroke="#f1f0ec" stroke-opacity=".12"/>
-<rect class="run" x="2" y="2" width="491" height="211" rx="18" fill="none" stroke="url(#beam)" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="110 1294" filter="url(#soft)"/>
+<rect class="run" x="2" y="2" width="491" height="211" rx="18" fill="none" stroke="url(#beam)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="140 1264" filter="url(#soft)"/>
 <text class="eyebrow" x="26" y="34">03 / LANGUAGES</text>
 <text x="26" y="62"><tspan class="title">What I </tspan><tspan class="italic">write</tspan></text>
-<rect class="grow" style="transform-origin:26px 0;animation-delay:0.00s" x="26.0" y="84" width="125.5" height="6" rx="3" fill="#9fe3ff"/><rect class="grow" style="transform-origin:26px 0;animation-delay:0.08s" x="153.5" y="84" width="70.2" height="6" rx="3" fill="#ffb45e"/><rect class="grow" style="transform-origin:26px 0;animation-delay:0.16s" x="225.6" y="84" width="64.7" height="6" rx="3" fill="#6fb7d6"/><rect class="grow" style="transform-origin:26px 0;animation-delay:0.24s" x="292.3" y="84" width="60.1" height="6" rx="3" fill="#d98c3f"/><rect class="grow" style="transform-origin:26px 0;animation-delay:0.32s" x="354.4" y="84" width="51.0" height="6" rx="3" fill="#bdbcb7"/><rect class="grow" style="transform-origin:26px 0;animation-delay:0.40s" x="407.4" y="84" width="19.8" height="6" rx="3" fill="#5d6b73"/><g class="rise" style="animation-delay:0.30s">
+<rect class="grow" style="transform-origin:26px 0;animation-delay:0.00s" x="26.0" y="84" width="122.5" height="6" rx="3" fill="#9fe3ff"/><rect class="grow" style="transform-origin:26px 0;animation-delay:0.08s" x="150.5" y="84" width="68.5" height="6" rx="3" fill="#ffb45e"/><rect class="grow" style="transform-origin:26px 0;animation-delay:0.16s" x="221.0" y="84" width="65.6" height="6" rx="3" fill="#6fb7d6"/><rect class="grow" style="transform-origin:26px 0;animation-delay:0.24s" x="288.6" y="84" width="63.1" height="6" rx="3" fill="#d98c3f"/><rect class="grow" style="transform-origin:26px 0;animation-delay:0.32s" x="353.7" y="84" width="49.8" height="6" rx="3" fill="#bdbcb7"/><rect class="grow" style="transform-origin:26px 0;animation-delay:0.40s" x="405.5" y="84" width="22.2" height="6" rx="3" fill="#5d6b73"/><g class="rise" style="animation-delay:0.30s">
   <rect x="26" y="115" width="10" height="10" rx="2" fill="#9fe3ff"/>
   <text class="label" x="46" y="124" fill="#f1f0ec">Jupyter Notebook</text>
-  <text class="small" x="231" y="124" text-anchor="end">28.8%</text>
+  <text class="small" x="231" y="124" text-anchor="end">28.1%</text>
 </g><g class="rise" style="animation-delay:0.38s">
   <rect x="252" y="115" width="10" height="10" rx="2" fill="#ffb45e"/>
   <text class="label" x="272" y="124" fill="#f1f0ec">C++</text>
-  <text class="small" x="457" y="124" text-anchor="end">16.3%</text>
+  <text class="small" x="457" y="124" text-anchor="end">15.9%</text>
 </g><g class="rise" style="animation-delay:0.46s">
   <rect x="26" y="143" width="10" height="10" rx="2" fill="#6fb7d6"/>
-  <text class="label" x="46" y="152" fill="#f1f0ec">JavaScript</text>
-  <text class="small" x="231" y="152" text-anchor="end">15.0%</text>
+  <text class="label" x="46" y="152" fill="#f1f0ec">Python</text>
+  <text class="small" x="231" y="152" text-anchor="end">15.3%</text>
 </g><g class="rise" style="animation-delay:0.54s">
   <rect x="252" y="143" width="10" height="10" rx="2" fill="#d98c3f"/>
-  <text class="label" x="272" y="152" fill="#f1f0ec">Python</text>
-  <text class="small" x="457" y="152" text-anchor="end">14.0%</text>
+  <text class="label" x="272" y="152" fill="#f1f0ec">JavaScript</text>
+  <text class="small" x="457" y="152" text-anchor="end">14.7%</text>
 </g><g class="rise" style="animation-delay:0.62s">
   <rect x="26" y="171" width="10" height="10" rx="2" fill="#bdbcb7"/>
   <text class="label" x="46" y="180" fill="#f1f0ec">TypeScript</text>
-  <text class="small" x="231" y="180" text-anchor="end">12.0%</text>
+  <text class="small" x="231" y="180" text-anchor="end">11.7%</text>
 </g><g class="rise" style="animation-delay:0.70s">
   <rect x="252" y="171" width="10" height="10" rx="2" fill="#5d6b73"/>
-  <text class="label" x="272" y="180" fill="#f1f0ec">C</text>
-  <text class="small" x="457" y="180" text-anchor="end">4.9%</text>
+  <text class="label" x="272" y="180" fill="#f1f0ec">Java</text>
+  <text class="small" x="457" y="180" text-anchor="end">5.5%</text>
 </g>
 </svg>
