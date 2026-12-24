@@ -31,7 +31,7 @@
   <rect x="210" y="89" width="170" height="2" rx="1" fill="#f1f0ec" opacity=".1"/>
   <rect class="grow" style="transform-origin:210px 0;animation-delay:0.25s" x="210" y="88.5" width="170.0" height="3" rx="1.5" fill="url(#beam)"/>
   <circle cx="380.0" cy="90" r="2.6" fill="#ffb45e" filter="url(#soft)"/>
-  <text class="num" x="469" y="96" text-anchor="end">649</text>
+  <text class="num" x="469" y="96" text-anchor="end">652</text>
 </g><g class="rise" style="animation-delay:0.10s">
   <text class="label" x="26" y="118">Public repos</text>
   <rect x="210" y="113" width="170" height="2" rx="1" fill="#f1f0ec" opacity=".1"/>
